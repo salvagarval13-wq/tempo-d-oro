@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tempo d'Oro Shop</title>
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+  <!-- ===== CABECERA ===== -->
+  <header>
+    <img src="fotos/logo_TO.png" alt="Logo Tienda Online" id="logo-principal">
+    <p><em>Tempo d'Oro, ofrecemos relojes de lujo que fusionan elegancia, precisión y exclusividad.</em></p>
+    <p>Calle de Colón 45, 46004 Valencia, España</p>
+    <p>Teléfono: +34 963 555 777</p>
+    <p>Horario: Lunes a Sábado, 10:00 - 20:00</p>
+  </header>
+
+  <!-- ===== NAV TABS ===== -->
+  <nav class="tabs" aria-label="Secciones">
+    <button role="tab" aria-controls="tienda" aria-selected="true" onclick="openTab(event,'tienda')">Tienda Online</button>
+    <button role="tab" aria-controls="top10" aria-selected="false" onclick="openTab(event,'top10')">Top 10</button>
+    <button role="tab" aria-controls="cuestionario" aria-selected="false" onclick="openTab(event,'cuestionario')">Cuestionario</button>
+    <button role="tab" aria-controls="autenticacion" aria-selected="false" onclick="openTab(event,'autenticacion')">Autenticación</button>
+  </nav>
+
+  <main>
+     <!-- ================= TIENDA ================= -->
+    <section id="tienda" class="tab-content active">
+      <h2>Tienda online por marcas</h2>
+
+      <!-- ===== ROLEX ===== -->
+      <div class="brand-section">
+        <h3>Rolex</h3>
+        <div class="products">
+          <div class="product"><img src="fotos/rolexsub.jpg" alt="Rolex Submariner"><button onclick="verDetalles('Rolex Submariner',12000,'fotos/rolexsub.jpg')">Ver detalles</button></div>
+          <div class="product"><img src="fotos/daytona.webp" alt="Rolex Daytona"><button onclick="verDetalles('Rolex Daytona',30000,'fotos/daytona.webp')">Ver detalles</button></div>
+          <div class="product"><img src="fotos/datejust.webp" alt="Rolex Datejust"><button onclick="verDetalles('Rolex Datejust',7700,'fotos/datejust.webp')">Ver detalles</button></div>
+          <div class="product"><img src="fotos/GMT.webp" alt="Rolex GMT-Master II"><button onclick="verDetalles('Rolex GMT-Master II',13000,'fotos/GMT.webp')">Ver detalles</button></div>
+          <div class="product"><img src="fotos/explorer.webp" alt="Rolex Explorer"><button onclick="verDetalles('Rolex Explorer',7550,'fotos/explorer.webp')">Ver detalles</button></div>
+        </div>
+      </div>
+
+      <!-- ===== PATEK PHILIPPE ===== -->
+      <div class="brand-section">
+        <h3>Patek Philippe</h3>
+        <div class="products">
+          <div class="product"><img src="fotos/NAUTILUS.jpg" alt="Nautilus"><button onclick="verDetalles('Nautilus',70000,'fotos/NAUTILUS.jpg')">Ver detalles</button></div>
+          <div class="product"><img src="fotos/aquanaut.webp" alt="Aquanaut"><button onclick="verDetalles('Aquanaut',40000,'fotos/aquanaut.webp')">Ver detalles</button></div>
+          <div class="product"><img src="fotos/calatrava.webp" alt="Calatrava"><button onclick="verDetalles('Calatrava',28000,'fotos/calatrava.webp')">Ver detalles</button></div>
+          <div class="product"><img src="fotos/Grand.webp" alt="Grand Complications"><button onclick="verDetalles('Grand Complications',105450,'fotos/Grand.webp')">Ver detalles</button></div>
+          <div class="product"><img src="fotos/golden.webp" alt="Golden Ellipse"><button onclick="verDetalles('Golden Ellipse',60600,'fotos/golden.webp')">Ver detalles</button></div>
+        </div>
+      </div>
+
+      <!-- ===== CARTIER ===== -->
+      <div class="brand-section">
+        <h3>Cartier</h3>
+        <div class="products">
+          <div class="product"><img src="fotos/louis.webp" alt="Tank Louis"><button onclick="verDetalles('Tank Louis',5000,'fotos/louis.webp')">Ver detalles</button></div>
+          <div class="product"><img src="fotos/santos.webp" alt="Santos"><button onclick="verDetalles('Santos',6000,'fotos/santos.webp')">Ver detalles</button></div>
+          <div class="product"><img src="fotos/ballonbleu.webp" alt="Ballon Bleu"><button onclick="verDetalles('Ballon Bleu',10800,'fotos/ballonbleu.webp')">Ver detalles</button></div>
+          <div class="product"><img src="fotos/pasha.webp" alt="Pasha"><button onclick="verDetalles('Pasha',7350,'fotos/pasha.webp')">Ver detalles</button></div>
+          <div class="product"><img src="fotos/panther.webp" alt="Panthère"><button onclick="verDetalles('Panthère',16600,'fotos/panther.webp')">Ver detalles</button></div>
+        </div>
+      </div>
+
+      <!-- ===== RICHARD MILLE ===== -->
+      <div class="brand-section">
+        <h3>Richard Mille</h3>
+        <div class="products">
+          <div class="product"><img src="fotos/1103.webp" alt="RM 11-03"><button onclick="verDetalles('RM 11-03',180000,'fotos/1103.webp')">Ver detalles</button></div>
+          <div class="product"><img src="fotos/2703.webp" alt="RM 27-03"><button onclick="verDetalles('RM 27-03',1120000,'fotos/2703.webp')">Ver detalles</button></div>
+          <div class="product"><img src="fotos/3502.webp" alt="RM 35-02"><button onclick="verDetalles('RM 35-02',140000,'fotos/3502.webp')">Ver detalles</button></div>
+          <div class="product"><img src="fotos/0701.webp" alt="RM 07-01"><button onclick="verDetalles('RM 07-01',200000,'fotos/0701.webp')">Ver detalles</button></div>
+          <div class="product"><img src="fotos/6701.webp" alt="RM 67-01"><button onclick="verDetalles('RM 67-01',167000,'fotos/6701.webp')">Ver detalles</button></div>
+        </div>
+      </div>
+
+      <!-- ===== SEIKO ===== -->
+      <div class="brand-section">
+        <h3>Seiko</h3>
+        <div class="products">
+          <div class="product"><img src="fotos/presage.webp" alt="Seiko Presage"><button onclick="verDetalles('Presage',354,'fotos/presage.webp')">Ver detalles</button></div>
+          <div class="product"><img src="fotos/prospex.webp" alt="Seiko Prospex"><button onclick="verDetalles('Prospex',820,'fotos/prospex.webp')">Ver detalles</button></div>
+          <div class="product"><img src="fotos/astron.webp" alt="Seiko Astron"><button onclick="verDetalles('Astron',2700,'fotos/astron.webp')">Ver detalles</button></div>
+          <div class="product"><img src="fotos/king.webp" alt="King Seiko"><button onclick="verDetalles('King Seiko',2200,'fotos/king.webp')">Ver detalles</button></div>
+          <div class="product"><img src="fotos/seikogrand.webp" alt="Grand Seiko"><button onclick="verDetalles('Grand Seiko',4400,'fotos/seikogrand.webp')">Ver detalles</button></div>
+        </div>
+      </div>
+
+      <!-- ===== VICEROY ===== -->
+      <div class="brand-section">
+        <h3>Viceroy</h3>
+        <div class="products">
+          <div class="product"><img src="fotos/chic.webp" alt="Viceroy Chic"><button onclick="verDetalles('Viceroy Chic',109,'fotos/chic.webp')">Ver detalles</button></div>
+          <div class="product"><img src="fotos/mio.webp" alt="Viceroy 40519-55"><button onclick="verDetalles('Viceroy 40519-55',80,'fotos/mio.webp')">Ver detalles</button></div>
+          <div class="product"><img src="fotos/verde-1053x1600.jpg" alt="Viceroy 43973"><button onclick="verDetalles('Viceroy 43973',210,'fotos/verde-1053x1600.jpg')">Ver detalles</button></div>
+          <div class="product"><img src="fotos/trend.jpg" alt="Viceroy Trend"><button onclick="verDetalles('Viceroy Trend',129,'fotos/trend.jpg')">Ver detalles</button></div>
+          <div class="product"><img src="fotos/classic.webp" alt="Viceroy Classic"><button onclick="verDetalles('Viceroy Classic',180,'fotos/classic.webp')">Ver detalles</button></div>
+        </div>
+      </div>
+
+      <!-- ================= CARRITO ================= -->
+      <div id="carrito">
+        <h3>🛒 Carrito</h3>
+        <ul id="lista-carrito"></ul>
+        <p>Total: <span id="total">0</span> €</p>
+        <a href="pago.html" target="_blank" id="btn-comprar">Comprar</a>
+      </div>
+    </section>
+
+    <!-- ================= TOP 10 ================= -->
+    <section id="top10" class="tab-content">
+      <h2>Top 10 de Relojes</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Puesto</th><th>Modelo</th><th>Características</th><th>Precio</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>1</td><td>Rolex Daytona</td><td>Cronógrafo automático</td><td>30.000 €</td></tr>
+            <tr><td>2</td><td>Patek Philippe Nautilus</td><td>Brazalete integrado</td><td>70.000 €</td></tr>
+            <tr><td>3</td><td>Richard Mille RM 11-03</td><td>Titanio y carbono</td><td>180.000 €</td></tr>
+            <tr><td>4</td><td>Cartier Tank Louis</td><td>Caja rectangular</td><td>10.000 €</td></tr>
+            <tr><td>5</td><td>Rolex Submariner</td><td>Sumergible hasta 300m</td><td>12.000 €</td></tr>
+            <tr><td>6</td><td>Patek Philippe Aquanaut</td><td>Diseño deportivo</td><td>40.000 €</td></tr>
+            <tr><td>7</td><td>Cartier Santos</td><td>Estilo icónico</td><td>6.000 €</td></tr>
+            <tr><td>8</td><td>Richard Mille RM 35-02</td><td>Movimiento automático</td><td>140.000 €</td></tr>
+            <tr><td>9</td><td>Seiko Grand Seiko</td><td>Alta precisión japonesa</td><td>4.400 €</td></tr>
+            <tr><td>10</td><td>Viceroy Classic</td><td>Elegancia accesible</td><td>180 €</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ================= CUESTIONARIO ================= -->
+    <section id="cuestionario" class="tab-content">
+      <h2>Cuestionario de preferencias</h2>
+      <form id="form-preferencias" onsubmit="handleSubmit(event)">
+        <div class="form-row">
+          <div><label for="nombre">Nombre</label><input id="nombre" name="nombre" type="text" required placeholder="Tu nombre"></div>
+          <div><label for="apellidos">Apellidos</label><input id="apellidos" name="apellidos" type="text" required placeholder="Tus apellidos"></div>
+        </div>
+        <div class="form-row">
+          <div><label for="email">Correo electrónico</label><input id="email" name="email" type="email" required placeholder="usuario@ejemplo.com"></div>
+          <div><label for="telefono">Teléfono</label><input id="telefono" name="telefono" type="tel" placeholder="+34 600 000 000"></div>
+        </div>
+        <div class="form-row">
+          <div><label for="marca">Marca favorita</label>
+            <select id="marca" name="marca" required>
+              <option value="">Selecciona una marca</option>
+              <option>Rolex</option><option>Patek Philippe</option><option>Cartier</option>
+              <option>Richard Mille</option><option>Seiko</option><option>Viceroy</option>
+            </select>
+          </div>
+          <div><label for="presupuesto">Presupuesto (€)</label><input id="presupuesto" name="presupuesto" type="number" placeholder="Ej. 5000"></div>
+        </div>
+        <div class="form-row-1">
+          <label for="comentarios">Comentarios</label>
+          <textarea id="comentarios" name="comentarios" placeholder="Cuéntanos tu estilo o materiales preferidos..."></textarea>
+        </div>
+        <div class="form-actions">
+          <button class="btn" type="submit">Enviar</button>
+          <button class="btn secondary" type="reset">Limpiar</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- ================= AUTENTICACIÓN ================= -->
+    <section id="autenticacion" class="tab-content">
+      <h2>Autenticación de relojes</h2>
+      <p>Si deseas comprobar la autenticidad de tu reloj, puedes visitarnos en nuestra tienda física o enviarnos fotografías para su revisión.</p>
+
+      <form id="form-autenticacion" onsubmit="handleUpload(event)">
+        <label for="fotos">Subir fotos del reloj</label>
+        <input type="file" id="fotos" name="fotos" accept="image/*" multiple required>
+        <div class="form-actions">
+          <button class="btn" type="submit">Enviar fotos</button>
+          <button class="btn secondary" type="reset">Limpiar</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <div>© 2025 — Tempo d'Oro Shop</div>
+    <div class="helper">Los precios son orientativos.</div>
+  </footer>
+
+  <!-- ================= COOKIES ================= -->
+  <div id="cookie-modal" class="cookie-modal">
+    <div class="cookie-box">
+      <h3>🍪 Aviso de cookies</h3>
+      <p>Utilizamos cookies para mejorar tu experiencia en Tempo d'Oro Shop.</p>
+      <div class="cookie-actions">
+        <button id="accept-cookies" class="btn">Aceptar</button>
+        <button id="reject-cookies" class="btn secondary">Rechazar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== SCRIPTS ===== -->
+  <script>
+    // Cookies
+    const modal = document.getElementById("cookie-modal");
+    modal.style.display = "flex";
+    document.getElementById("accept-cookies").onclick =
+    document.getElementById("reject-cookies").onclick = () => modal.style.display = "none";
+
+    // Tabs
+    function openTab(evt, id) {
+      document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      document.querySelectorAll('.tabs button').forEach(btn => btn.setAttribute('aria-selected','false'));
+      evt.currentTarget.setAttribute('aria-selected','true');
+    }
+
+    // Carrito
+    let carrito = JSON.parse(localStorage.getItem("carritoTempo")) || [];
+
+    function actualizarCarrito() {
+      const lista = document.getElementById("lista-carrito");
+      const totalSpan = document.getElementById("total");
+      lista.innerHTML = "";
+      let total = 0;
+
+      carrito.forEach((item,index) => {
+        const li = document.createElement("li");
+        li.textContent = `${item.nombre} - ${item.precio} €`;
+
+        const btnEliminar = document.createElement("button");
+        btnEliminar.textContent = "Eliminar";
+        btnEliminar.style.marginLeft = "10px";
+        btnEliminar.style.background = "red";
+        btnEliminar.style.color = "white";
+        btnEliminar.style.border = "none";
+        btnEliminar.style.padding = "5px 10px";
+        btnEliminar.style.borderRadius = "5px";
+        btnEliminar.style.cursor = "pointer";
+
+        btnEliminar.addEventListener("click", () => {
+          carrito.splice(index,1);
+          actualizarCarrito();
+        });
+
+        li.appendChild(btnEliminar);
+        lista.appendChild(li);
+        total += item.precio;
+      });
+
+      totalSpan.textContent = total.toFixed(2);
+      localStorage.setItem("carritoTempo", JSON.stringify(carrito));
+    }
+
+    actualizarCarrito();
+
+    function verDetalles(nombre,precio,img){
+      const fechaEntrega = new Date();
+      fechaEntrega.setDate(fechaEntrega.getDate() + Math.floor(Math.random()*5+3));
+
+      const ventana = window.open("", "_blank","width=400,height=500");
+      ventana.document.write(`
+        <html>
+          <head><title>${nombre}</title>
+          <style>
+            body {text-align:center;font-family:Arial;}
+            img {max-width:100%;}
+            button {background:gold;padding:10px 20px;border:none;border-radius:8px;font-weight:bold;cursor:pointer;margin-top:20px;}
+          </style>
+          </head>
+          <body>
+            <img src="${img}" alt="${nombre}">
+            <h2>${nombre}</h2>
+            <p>Precio: ${precio} €</p>
+            <p>Entrega estimada: ${fechaEntrega.toLocaleDateString()}</p>
+            <button id="agregar">Añadir al carrito</button>
+          </body>
+        </html>
+      `);
+
+      ventana.document.getElementById("agregar").addEventListener("click",()=>{
+        carrito.push({nombre,precio});
+        actualizarCarrito();
+        ventana.alert(nombre+" añadido al carrito");
+      });
+    }
+
+    // Formularios
+    function handleSubmit(e){
+      e.preventDefault();
+      const data = Object.fromEntries(new FormData(e.target).entries());
+      alert(`Gracias ${data.nombre} ${data.apellidos}, te contactaremos a ${data.email}`);
+      e.target.reset();
+    }
+
+    function handleUpload(e){
+      e.preventDefault();
+      const files = e.target.fotos.files;
+      if(files.length===0){ alert("Selecciona al menos una foto."); return; }
+      alert(`Has subido ${files.length} foto(s). Te contactaremos pronto.`);
+      e.target.reset();
+    }
+  </script>
+
+</body>
+</html>

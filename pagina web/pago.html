@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pago — Tempo d'Oro</title>
+  <style>
+    body {
+      font-family: 'Arial', sans-serif;
+      background-color: #f7f7f7;
+      color: #333;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .pago-container {
+      background: white;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      width: 400px;
+      text-align: center;
+    }
+
+    h1 {
+      color: goldenrod;
+      margin-bottom: 10px;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      text-align: left;
+    }
+
+    label {
+      font-weight: bold;
+      margin-bottom: 3px;
+    }
+
+    input, textarea {
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      width: 100%;
+    }
+
+    button {
+      background: black;
+      color: gold;
+      padding: 10px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    button:hover {
+      background: gold;
+      color: black;
+    }
+
+    .resumen {
+      background: #f0f0f0;
+      padding: 10px;
+      border-radius: 10px;
+      font-size: 0.9em;
+      margin-bottom: 15px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="pago-container">
+    <h1>Confirmar compra</h1>
+    <div class="resumen" id="resumen">
+      Cargando resumen del carrito...
+    </div>
+
+    <form id="form-pago" onsubmit="procesarPago(event)">
+      <label for="nombre">Nombre completo</label>
+      <input type="text" id="nombre" required placeholder="Ej: Juan Pérez">
+
+      <label for="direccion">Dirección de envío</label>
+      <input type="text" id="direccion" required placeholder="Calle, número, ciudad...">
+
+      <label for="telefono">Teléfono de contacto</label>
+      <input type="tel" id="telefono" required placeholder="+34 600 000 000">
+
+      <label for="cuenta">Cuenta bancaria (IBAN)</label>
+      <input type="text" id="cuenta" required placeholder="ES00 0000 0000 0000 0000 0000">
+
+      <label for="notas">Notas adicionales</label>
+      <textarea id="notas" rows="3" placeholder="Ej: entregar por la mañana..."></textarea>
+
+      <button type="submit">Finalizar compra</button>
+    </form>
+  </div>
+
+  <script>
+    // Mostrar resumen del carrito desde localStorage
+    const resumen = document.getElementById("resumen");
+    const carrito = JSON.parse(localStorage.getItem("carritoTempo")) || [];
+
+    if (carrito.length === 0) {
+      resumen.textContent = "Tu carrito está vacío.";
+    } else {
+      let total = carrito.reduce((sum, item) => sum + item.precio, 0);
+      resumen.innerHTML = "<strong>Resumen del pedido:</strong><br>" +
+        carrito.map(p => `• ${p.nombre} — ${p.precio} €`).join("<br>") +
+        `<br><br><strong>Total:</strong> ${total.toFixed(2)} €`;
+    }
+
+    // Procesar el formulario de pago
+    function procesarPago(e) {
+      e.preventDefault();
+      const nombre = document.getElementById("nombre").value;
+      const direccion = document.getElementById("direccion").value;
+      const telefono = document.getElementById("telefono").value;
+      const cuenta = document.getElementById("cuenta").value;
+      const notas = document.getElementById("notas").value;
+
+      alert(`✅ Gracias ${nombre}, tu pedido se ha registrado correctamente.\n\n📦 Se enviará a:\n${direccion}\n📞 Tel: ${telefono}\n💳 Pago con cuenta: ${cuenta}`);
+
+      // Vaciar carrito después de la compra
+      localStorage.removeItem("carritoTempo");
+
+      // Redirigir o cerrar
+      window.close();
+    }
+  </script>
+</body>
+</html>
