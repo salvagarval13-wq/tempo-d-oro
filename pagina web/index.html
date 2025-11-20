@@ -113,7 +113,7 @@
 
     <!-- ================= TOP 10 ================= -->
     <section id="top10" class="tab-content">
-      <h2>Top 10 de Relojes</h2>
+      <h2>Top 10 de Relojes Mas Vendidos Este Mes</h2>
       <div class="table-wrap">
         <table>
           <thead>
@@ -287,6 +287,109 @@
         ventana.alert(nombre+" añadido al carrito");
       });
     }
+        /* ===================== DESCUENTOS ALEATORIOS ===================== */
+    function aplicarDescuentos() {
+      const productos = document.querySelectorAll(".product");
+
+      // Número aleatorio de productos que tendrán descuento (0 a 5)
+      const cantidadDescuentos = Math.floor(Math.random() * 6);
+
+      // Elegimos productos aleatorios
+      const seleccionados = [...productos]
+        .sort(() => Math.random() - 0.5)
+        .slice(0, cantidadDescuentos);
+
+      seleccionados.forEach(producto => {
+        const boton = producto.querySelector("button");
+
+        // Obtener los datos del botón (nombre, precio, imagen)
+        const onclick = boton.getAttribute("onclick");
+        const datos = onclick.match(/'(.+?)',(\d+),'(.+?)'/);
+
+        if (!datos) return;
+
+        const nombre = datos[1];
+        const precioOriginal = parseFloat(datos[2]);
+        const img = datos[3];
+
+        // Crear descuento entre 10% y 40%
+        const porcentaje = Math.floor(Math.random() * 31) + 10;
+        const precioFinal = (precioOriginal * (1 - porcentaje/100)).toFixed(2);
+
+        // Añadir etiqueta visual en la tienda
+        const etiqueta = document.createElement("div");
+        etiqueta.textContent = `-${porcentaje}%`;
+        etiqueta.style.position = "absolute";
+        etiqueta.style.top = "5px";
+        etiqueta.style.left = "5px";
+        etiqueta.style.background = "red";
+        etiqueta.style.color = "white";
+        etiqueta.style.padding = "5px 8px";
+        etiqueta.style.borderRadius = "6px";
+        etiqueta.style.fontWeight = "bold";
+        etiqueta.style.fontSize = "14px";
+        producto.style.position = "relative";
+        producto.appendChild(etiqueta);
+
+        // Mostrar precio tachado bajo la imagen
+        const precioTxt = document.createElement("p");
+        precioTxt.innerHTML = `
+          <span style="text-decoration:line-through;color:#a00;">${precioOriginal}€</span>
+          <strong style="color:green;font-size:18px;margin-left:6px;">${precioFinal}€</strong>
+        `;
+        producto.appendChild(precioTxt);
+
+        // Actualizar el botón para que pase el precio con descuento al popup
+        boton.setAttribute("onclick", `verDetalles('${nombre}',${precioFinal},'${img}',${precioOriginal},${porcentaje})`);
+      });
+    }
+
+    // Modificación del popup de detalles para mostrar descuento si existe
+    function verDetalles(nombre,precio,img,precioOriginal=null,porcentaje=null){
+      const fechaEntrega = new Date();
+      fechaEntrega.setDate(fechaEntrega.getDate() + Math.floor(Math.random()*5+3));
+
+      const ventana = window.open("", "_blank","width=400,height=500");
+
+      let precioHTML = `<p>Precio: ${precio} €</p>`;
+
+      if (precioOriginal !== null) {
+        precioHTML = `
+          <p style="color:red;font-weight:bold;">Descuento ${porcentaje}%</p>
+          <p><span style="text-decoration:line-through;color:#a00;">${precioOriginal} €</span></p>
+          <p style="color:green;font-size:20px;"><strong>${precio} €</strong></p>
+        `;
+      }
+
+      ventana.document.write(`
+        <html>
+          <head><title>${nombre}</title>
+          <style>
+            body {text-align:center;font-family:Arial;}
+            img {max-width:100%;}
+            button {background:gold;padding:10px 20px;border:none;border-radius:8px;font-weight:bold;cursor:pointer;margin-top:20px;}
+          </style>
+          </head>
+          <body>
+            <img src="${img}" alt="${nombre}">
+            <h2>${nombre}</h2>
+            ${precioHTML}
+            <p>Entrega estimada: ${fechaEntrega.toLocaleDateString()}</p>
+            <button id="agregar">Añadir al carrito</button>
+          </body>
+        </html>
+      `);
+
+      ventana.document.getElementById("agregar").addEventListener("click",()=>{
+        carrito.push({nombre,precio:parseFloat(precio)});
+        actualizarCarrito();
+        ventana.alert(nombre+" añadido al carrito");
+      });
+    }
+
+    // Ejecutar descuentos al cargar
+    window.onload = aplicarDescuentos;
+
 
     // Formularios
     function handleSubmit(e){
